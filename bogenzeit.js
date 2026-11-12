@@ -69,8 +69,17 @@
         return s;
     }
 
-    function at(date, lat, lon) {
+    function solarDay(date, lat, lon) {
+        var t = date.getTime();
         var ev = events(date, lat, lon);
+        var offset = ev.noon.getTime() - t;
+        if (offset > HALF_DAY_MS) { return events(new Date(t - DAY_MS), lat, lon); }
+        if (offset < -HALF_DAY_MS) { return events(new Date(t + DAY_MS), lat, lon); }
+        return ev;
+    }
+
+    function at(date, lat, lon) {
+        var ev = solarDay(date, lat, lon);
         var t = date.getTime();
         var noon = ev.noon.getTime();
         var midBefore = noon - HALF_DAY_MS;

@@ -51,7 +51,7 @@
         if (live) { live.stop(); }
         live = Bogenzeit.mount(document.getElementById('reading'), { lat: lat, lon: lon });
         document.getElementById('place').textContent = label || (lat.toFixed(2) + ', ' + lon.toFixed(2));
-        var ev = Bogenzeit.events(new Date(), lat, lon);
+        var ev = Bogenzeit.at(new Date(), lat, lon).events;
         var rows = [
             ['Sunrise', ev.sunrise],
             ['Solar noon', ev.noon],
