@@ -1,6 +1,6 @@
 # bogenzeit-js
 
-Bogenzeit for the web: compute and show [Bogenzeit](https://github.com/excelano/bogenzeit) — time read as a position on the Sun's arc rather than a count of hours — for any latitude and longitude. No dependencies, works in the browser or any JavaScript runtime.
+Bogenzeit for the web: compute and show [Bogenzeit](https://github.com/excelano/bogenzeit), time read as a position on the Sun's arc rather than a count of hours, for any latitude and longitude. No dependencies, works in the browser or any JavaScript runtime.
 
 This is the JavaScript counterpart to the Rust reference engine. Its solar times come from an independent NOAA-style calculation, accurate to about a minute, so a reading here can differ from the reference engine by a span or two. It is meant for a clock on a page, not for conformance.
 
@@ -14,7 +14,7 @@ This is the JavaScript counterpart to the Rust reference engine. Its solar times
 </script>
 ```
 
-`mount` renders a live reading — the span count and the anchor glyph — and refreshes it every second. It returns `{ stop() }` to cancel. Pass `{ unit: 'ks' }` for kiloseconds, or `{ decimals: 1 }` for a finer span.
+`mount` renders a live reading (the span count and the anchor glyph) and refreshes it every second. It returns `{ stop() }` to cancel. Pass `{ unit: 'ks' }` for kiloseconds, or `{ decimals: 1 }` for a finer span.
 
 The glyph is an inline `<svg class="bz-glyph">` drawn in `currentColor`; size it with CSS, for example `.bz-glyph { width: 1em; height: 1em; }`.
 
@@ -39,7 +39,7 @@ Bogenzeit.format(r).html;                // number + glyph, ready to insert
 
 ## How a reading reads
 
-A day is a circle. Split it in half and you have two arcs: the daytime, from sunrise up to noon down to sunset, and the night, from sunset down to midnight up to sunrise. Each half of an arc is 100 spans. A reading is how far you are from the nearest anchor — noon `☉` or midnight `○` — counted in spans; the number sits before the glyph while the anchor is still to come, and after it once it has passed. Spans stretch and shrink with the season, so the reading looks the same in summer and winter while the clock behind it changes. Kiloseconds are the fixed-length alternative: a flat thousand seconds.
+A day is a circle. Split it in half and you have two arcs: the daytime, from sunrise up to noon down to sunset, and the night, from sunset down to midnight up to sunrise. Each half of an arc is 100 spans. A reading is how far you are from the nearest anchor (noon `☉` or midnight `○`), counted in spans; the number sits before the glyph while the anchor is still to come, and after it once it has passed. Spans stretch and shrink with the season, so the reading looks the same in summer and winter while the clock behind it changes. Kiloseconds are the fixed-length alternative: a flat thousand seconds.
 
 ## License
 
